@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Lumière Cinema - Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🎬 Lumière Cinema</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="admin.html">Admin Panel</a>
+        </nav>
+    </header>
+
+    <section class="movies">
+
+        <h2>Admin Dashboard</h2>
+        <p>Manage your cinema movies here.</p>
+
+        <div class="movie" style="max-width:500px; margin:30px auto;">
+
+            <h3>Add New Movie</h3>
+
+            <form id="movieForm">
+
+                <input
+                    type="text"
+                    id="movieTitle"
+                    placeholder="Movie Title"
+                    required
+                >
+
+                <br><br>
+
+                <input
+                    type="text"
+                    id="movieGenre"
+                    placeholder="Movie Genre"
+                    required
+                >
+
+                <br><br>
+
+                <input
+                    type="text"
+                    id="moviePoster"
+                    placeholder="Poster image path or URL"
+                    required
+                >
+
+                <br><br>
+
+                <input
+                    type="number"
+                    id="moviePrice"
+                    placeholder="Ticket Price"
+                    min="1"
+                    required
+                >
+
+                <br><br>
+
+                <button type="submit">Add Movie</button>
+
+            </form>
+
+        </div>
+
+        <h2>Manage Movies</h2>
+
+        <div id="movieList" class="movie-container"></div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Lumière Cinema | Admin Dashboard</p>
+    </footer>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>

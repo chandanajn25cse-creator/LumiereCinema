@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumiere Cinema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🎬 Lumiere Cinema</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#movies">Movies</a>
+        <a href="#about">About</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Experience the Magic of Cinema</h2>
+    <p>Your favourite movies, your perfect seats.</p>
+    <a href="#movies" class="btn">Explore Movies</a>
+</section>
+
+<section id="movies">
+    <h2>Now Showing</h2>
+
+    <!-- Movie Search Bar -->
+    <div class="search-container">
+        <input
+            type="text"
+            id="movieSearch"
+            placeholder="🔍 Search your favourite movie..."
+            onkeyup="searchMovies()">
+    </div>
+
+    <div class="movie-container">
+
+        <!-- Pushpa 2 -->
+        <div class="movie-card">
+            <img src="images/pushpa2.jpg" alt="Pushpa 2">
+            <h3>Pushpa 2</h3>
+            <p>Action | Drama</p>
+            <a href="seats.html?movie=Pushpa%202" class="btn">Book Tickets</a>
+        </div>
+
+        <!-- Avatar -->
+        <div class="movie-card">
+            <img src="images/avatar.jpg" alt="Avatar">
+            <h3>Avatar</h3>
+            <p>Sci-Fi | Adventure</p>
+            <a href="seats.html?movie=Avatar" class="btn">Book Tickets</a>
+        </div>
+
+        <!-- Avengers Endgame -->
+        <div class="movie-card">
+            <img src="images/avengers endgame.jpg" alt="Avengers Endgame">
+            <h3>Avengers: Endgame</h3>
+            <p>Action | Sci-Fi</p>
+            <a href="seats.html?movie=Avengers endgame" class="btn">Book Tickets</a>
+        </div>
+
+        <!-- Ramayana -->
+        <div class="movie-card">
+            <img src="images/ramayana.jpg" alt="Ramayana">
+            <h3>Ramayana</h3>
+            <p>Epic | Mythology</p>
+            <a href="seats.html?movie=Ramayana" class="btn">Book Tickets</a>
+        </div>
+
+        <!-- Saiyaara -->
+        <div class="movie-card">
+            <img src="images/saiyaara.jpg" alt="Saiyaara">
+            <h3>Saiyaara</h3>
+            <p>Romance | Drama</p>
+            <a href="seats.html?movie=Saiyaara" class="btn">Book Tickets</a>
+        </div>
+
+    </div>
+</section>
+
+<section id="about">
+    <h2>About Lumiere Cinema</h2>
+    <p>
+        Enjoy a beautiful movie experience with easy online booking.
+        Choose your favourite movie, select your seats and enjoy!
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 Lumiere Cinema | All Rights Reserved</p>
+</footer>
+
+<!-- Connect JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>

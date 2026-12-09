@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>CineBook - Seat Selection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎬 CineBook</h1>
+    <a href="index.html">Home</a>
+</header>
+
+<section class="movies">
+    <h2>Select Your Seats</h2>
+    <p id="movieName"></p>
+    <p>Choose your favourite seats</p>
+
+    <h3 class="screen">SCREEN</h3>
+
+    <div class="seat-container" id="seats"></div>
+
+    <p id="selected">Selected Seats: None</p>
+    <p id="total">Total Price: ₹0</p>
+
+    <button onclick="confirmBooking()">
+        Confirm Booking
+    </button>
+</section>
+
+<script src="seats.js"></script>
+
+</body>
+</html>
