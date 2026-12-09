@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmed - Lumiere Cinema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🎬 Lumiere Cinema</h1>
+    <a href="index.html">Home</a>
+</header>
+
+<section class="movies">
+    <h2>🎉 Booking Confirmed!</h2>
+
+    <p>Your movie booking was successful.</p>
+
+    <div class="booking-details">
+        <h3>Booking Details</h3>
+
+        <p id="bookingId"></p>
+        <p id="movie"></p>
+        <p id="seats"></p>
+        <p id="count"></p>
+        <p id="amount"></p>
+    </div>
+
+    <br>
+
+    <a href="index.html" class="btn">Back to Home</a>
+</section>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("bookingId").innerText =
+    "Booking ID: " + params.get("bookingId");
+
+document.getElementById("movie").innerText =
+    "Movie: " + params.get("movie");
+
+document.getElementById("seats").innerText =
+    "Seats: " + params.get("seats");
+
+document.getElementById("count").innerText =
+    "Tickets: " + params.get("count");
+
+document.getElementById("amount").innerText =
+    "Total Amount: ₹" + params.get("amount");
+</script>
+
+</body>
+</html>
