@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings - Lumiere Cinema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🎬 Lumiere Cinema</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="my-bookings.html">My Bookings</a>
+    </nav>
+</header>
+
+<section class="movies">
+    <h2>My Bookings 🎟️</h2>
+
+    <div id="bookingList"></div>
+</section>
+
+<script>
+const bookings = JSON.parse(
+    localStorage.getItem("myBookings") || "[]"
+);
+
+const bookingList = document.getElementById("bookingList");
+
+if (bookings.length === 0) {
+
+    bookingList.innerHTML =
+        "<p>No bookings found yet!</p>";
+
+} else {
+
+    bookings.forEach(function(booking) {
+
+        const card = document.createElement("div");
+
+        card.className = "booking-details";
+
+        const details = [
+            "Booking ID: " + booking.bookingId,
+            "Movie: " + booking.movie,
+            "Seats: " + booking.seats,
+            "Tickets: " + booking.count,
+            "Total Amount: ₹" + booking.amount
+        ];
+
+        details.forEach(function(detail) {
+            const p = document.createElement("p");
+            p.textContent = detail;
+            card.appendChild(p);
+        });
+
+        bookingList.appendChild(card);
+    });
+}
+</script>
+
+</body>
+</html>
