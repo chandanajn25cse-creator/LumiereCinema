@@ -4,46 +4,121 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Booking Successful | Lumiere Cinema</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #090714;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .success-card {
+            background: linear-gradient(145deg, #211735, #100d20);
+            border: 1px solid #b77aff;
+            border-radius: 20px;
+            padding: 35px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(183, 122, 255, 0.2);
+        }
+
+        .success-icon {
+            font-size: 65px;
+            color: #a8ffbd;
+        }
+
+        h1 {
+            color: #d9a5ff;
+            margin-bottom: 10px;
+        }
+
+        .details {
+            text-align: left;
+            margin: 25px 0;
+            line-height: 2.2;
+        }
+
+        .details span {
+            color: #d9a5ff;
+            float: right;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background: #b77aff;
+            color: #090714;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 5px;
+        }
+
+        .home-btn:hover {
+            background: #d9a5ff;
+        }
+    </style>
 </head>
+
 <body>
 
-<header>
-    <h1>🎬 Lumiere Cinema</h1>
-</header>
+    <div class="success-card">
 
-<main style="text-align:center; padding:50px 20px;">
-    <h1>🎉 Booking Successful!</h1>
-    <p>Your movie tickets have been booked successfully.</p>
+        <div class="success-icon">✓</div>
 
-    <h2>Booking Details</h2>
-    <p>Booking ID: <span id="bookingId"></span></p>
-    <p>Movie: <span id="movie"></span></p>
-    <p>Seats: <span id="seats"></span></p>
-    <p>Tickets: <span id="count"></span></p>
-    <p>Total: ₹<span id="amount"></span></p>
+        <h1>Booking Confirmed!</h1>
 
-    <a href="index.html">Back to Home</a>
-</main>
+        <p>Your movie tickets have been booked successfully.</p>
 
-<script>
-const params = new URLSearchParams(window.location.search);
+        <div class="details">
+            <p>Booking ID: <span id="bookingId"></span></p>
+            <p>Movie: <span id="movie"></span></p>
+            <p>Selected Seats: <span id="seats"></span></p>
+            <p>Tickets: <span id="count"></span></p>
+            <p>Total Amount: <span id="amount"></span></p>
+        </div>
 
-document.getElementById("bookingId").textContent =
-    params.get("bookingId") || "Not available";
+        <p>🎬 Enjoy your movie!</p>
 
-document.getElementById("movie").textContent =
-    params.get("movie") || "Unknown";
+        <a href="mybookings.html" class="home-btn">My Bookings</a>
+        <a href="index.html" class="home-btn">Back to Home</a>
 
-document.getElementById("seats").textContent =
-    params.get("seats") || "Not selected";
+    </div>
 
-document.getElementById("count").textContent =
-    params.get("count") || "0";
+    <script>
+        const params = new URLSearchParams(window.location.search);
 
-document.getElementById("amount").textContent =
-    params.get("amount") || "0";
-</script>
+        const booking = {
+            bookingId: params.get("bookingId") || "Not available",
+            movie: params.get("movie") || "Not available",
+            seats: params.get("seats") || "Not available",
+            count: params.get("count") || "0",
+            amount: params.get("amount") || "0"
+        };
+
+        document.getElementById("bookingId").textContent = booking.bookingId;
+        document.getElementById("movie").textContent = booking.movie;
+        document.getElementById("seats").textContent = booking.seats;
+        document.getElementById("count").textContent = booking.count;
+        document.getElementById("amount").textContent = "₹" + booking.amount;
+
+        // Save booking in browser storage
+        const bookings = JSON.parse(localStorage.getItem("myBookings")) || [];
+
+        // Avoid saving the same booking twice
+        if (!bookings.some(b => b.bookingId === booking.bookingId)) {
+            bookings.push(booking);
+            localStorage.setItem("myBookings", JSON.stringify(bookings));
+        }
+    </script>
 
 </body>
 </html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Lumiere Cinema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎬 Lumiere Cinema</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#movies">Movies</a>
+        <a href="mybookings.html">My Bookings</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>My Bookings</h2>
+    <p>Your movie booking details will appear here.</p>
+</section>
+
+<section>
+    <div id="bookingsList"></div>
+</section>
+
+<script>
+    const bookings = JSON.parse(localStorage.getItem("myBookings")) || [];
+    const container = document.getElementById("bookingsList");
+
+    if (bookings.length === 0) {
+        container.innerHTML = "<p style='text-align:center;'>No bookings found yet.</p>";
+    } else {
+        bookings.forEach((booking) => {
+            const card = document.createElement("div");
+            card.className = "movie-card";
+
+            const title = document.createElement("h3");
+            title.textContent = booking.movie || "Movie";
+
+            const details = document.createElement("p");
+            details.textContent =
+                "Seats: " + (booking.seats || "Not available") +
+                " | Tickets: " + (booking.count || "Not available") +
+                " | Amount: ₹" + (booking.amount || "0");
+
+            card.appendChild(title);
+            card.appendChild(details);
+            container.appendChild(card);
+        });
+    }
+</script>
+
+</body>
+</html>
