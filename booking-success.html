@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Successful | Lumiere Cinema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎬 Lumiere Cinema</h1>
+</header>
+
+<main style="text-align:center; padding:50px 20px;">
+    <h1>🎉 Booking Successful!</h1>
+    <p>Your movie tickets have been booked successfully.</p>
+
+    <h2>Booking Details</h2>
+    <p>Booking ID: <span id="bookingId"></span></p>
+    <p>Movie: <span id="movie"></span></p>
+    <p>Seats: <span id="seats"></span></p>
+    <p>Tickets: <span id="count"></span></p>
+    <p>Total: ₹<span id="amount"></span></p>
+
+    <a href="index.html">Back to Home</a>
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("bookingId").textContent =
+    params.get("bookingId") || "Not available";
+
+document.getElementById("movie").textContent =
+    params.get("movie") || "Unknown";
+
+document.getElementById("seats").textContent =
+    params.get("seats") || "Not selected";
+
+document.getElementById("count").textContent =
+    params.get("count") || "0";
+
+document.getElementById("amount").textContent =
+    params.get("amount") || "0";
+</script>
+
+</body>
+</html>
